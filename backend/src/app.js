@@ -18,7 +18,14 @@ if (env.TRUST_PROXY) app.set('trust proxy', env.TRUST_PROXY);
 app.use(requestId);
 app.use(helmet());
 // credentials:true is needed for HTTP-only cookies; the origin is an explicit allow-list entry, never "*".
-app.use(cors({ origin: env.CLIENT_ORIGIN, credentials: true }));
+const cors = require('cors');
+
+app.set('trust proxy', 1);
+
+app.use(cors({
+  origin: 'https://bank-transaction-system-dusky.vercel.app',
+  credentials: true
+}));
 app.use(express.json({ limit: '10kb' })); // small limit: banking payloads are tiny
 app.use(cookieParser());
 
