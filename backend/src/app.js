@@ -18,7 +18,7 @@ if (env.TRUST_PROXY) app.set('trust proxy', env.TRUST_PROXY);
 app.use(requestId);
 app.use(helmet());
 // credentials:true is needed for HTTP-only cookies; the origin is an explicit allow-list entry, never "*".
-const cors = require('cors');
+
 
 app.set('trust proxy', 1);
 
